@@ -16,7 +16,7 @@ Let's add a condition and binding to the checklist in hello.clg. The first step 
 
 <pre>
 item("Parking Brake") {
-    <b>b = "controls/gear/brake-parking";</b>
+    b = "controls/gear/brake-parking";
     state("ON");
 }
 </pre>
@@ -26,7 +26,7 @@ With that defined, we can add a condition that will make the checklist label gre
 <pre>
 item("Parking Brake") {
     b = "controls/gear/brake-parking";
-    state("ON", <b>b > 0</b>);
+    state("ON", b > 0);
 }
 </pre>
 
@@ -35,7 +35,7 @@ To add the button that sets the parking brake on, we add a binding:
 <pre>
 item("Parking Brake") {
     b = "controls/gear/brake-parking";
-    state("ON", b > 0) <b>b = 1</b>;
+    state("ON", b > 0) b = 1;
 }
 </pre>
 
