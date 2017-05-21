@@ -1,6 +1,6 @@
-When an individual checklist has more than twenty items or so, the Flightgear dialog gets quite long, especially if additional values are used. When the checklist is two long you have two choices; you can either split the checklist into two separate checklists, or you can use multiple pages in the one checklist.
+When an individual checklist has a large number of items, the Flightgear dialog can get too long for typical screen heights, especially if additional values are used. When the checklist is too long you have two choices; you can either split the checklist into separate checklists, or you can use multiple pages in one checklist. Multiple pages are accessed via tab style buttons at the bottom of the Flightgear checklist dialog.
 
-This is simple to implement in a CLGen checklist:
+Multiple pages are simple to implement in a CLGen checklist:
 
 <pre>
 checklist("Start Engines") {
