@@ -1,0 +1,76 @@
+Some checklist items need to check multiple properties and change multiple properties in their bindings.
+
+Consider the example of mixture controls on a four-propeller aircraft like the Lockheed Constellation. We can define the mixture item as follows:
+
+<pre>
+item("Mixture") {
+    m1 = "controls/engines/engine[0]/mixture";
+    m2 = "controls/engines/engine[1]/mixture";
+    m3 = "controls/engines/engine[2]/mixture";
+    m4 = "controls/engines/engine[3]/mixture";
+    state("FULL RICH", m1 > 0.95 && m2 > 0.95 && m3 > 0.95 && m4 > 0.95) {
+        m1 = 1.0; m2 = 1.0; m3 = 1.0; m4 = 1.0;
+    }
+}
+</pre>
+
+Add that to the startup checklist:
+
+<pre>
+checklist("Startup") {
+    check("Parking Brake", "ON");
+    check("Mixture", "FULL RICH");
+</pre>
+
+Generate the XML and review the new mixture item in the startup checklist:
+
+<pre>
+  <item>
+    <name>Mixture</name>
+    <value>FULL RICH</value>
+    <condition>
+      <and>
+        <greater-than>
+          <property>controls/engines/engine[0]/mixture</property>
+          <value>0.95</value>
+        </greater-than>
+        <greater-than>
+          <property>controls/engines/engine[1]/mixture</property>
+          <value>0.95</value>
+        </greater-than>
+        <greater-than>
+          <property>controls/engines/engine[2]/mixture</property>
+          <value>0.95</value>
+        </greater-than>
+        <greater-than>
+          <property>controls/engines/engine[3]/mixture</property>
+          <value>0.95</value>
+        </greater-than>
+      </and>
+    </condition>
+    <binding>
+      <command>property-assign</command>
+      <property>controls/engines/engine[0]/mixture</property>
+      <value>1.0</value>
+    </binding>
+    <binding>
+      <command>property-assign</command>
+      <property>controls/engines/engine[1]/mixture</property>
+      <value>1.0</value>
+    </binding>
+    <binding>
+      <command>property-assign</command>
+      <property>controls/engines/engine[2]/mixture</property>
+      <value>1.0</value>
+    </binding>
+    <binding>
+      <command>property-assign</command>
+      <property>controls/engines/engine[3]/mixture</property>
+      <value>1.0</value>
+    </binding>
+  </item>
+</pre>
+
+As an exercise, create an "IDLE CUTOFF" state for the mixture controls and add it to the Parking checklist.
+
+Next: [[Using fgcommands]]
