@@ -9,10 +9,15 @@ item("Mixture") {
     m3 = "controls/engines/engine[2]/mixture";
     m4 = "controls/engines/engine[3]/mixture";
     state("FULL RICH", m1 > 0.95 && m2 > 0.95 && m3 > 0.95 && m4 > 0.95) {
-        m1 = 1.0; m2 = 1.0; m3 = 1.0; m4 = 1.0;
+        m1 = 1.0; 
+        m2 = 1.0; 
+        m3 = 1.0; 
+        m4 = 1.0;
     }
 }
 </pre>
+
+Note the use of the braced form of binding to define multiple bindings for a state.
 
 Add that to the startup checklist:
 
