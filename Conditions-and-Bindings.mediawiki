@@ -67,7 +67,7 @@ The only output file that will have changed is the startup.xml file:
 </PropertyList>
 </pre>
 
-This is a fully-interactive checklist item for Flightgear. If you want to try it, make a copy of a suitable aircraft (preferably one that lacks checklists), and add the following to the aircraft's -set.xml file:
+This is a fully-interactive checklist item for Flightgear. If you want to try it, make a copy of a suitable aircraft (preferably one that lacks checklists), make a Checklist directory, put your XML files into it and add the following to the aircraft's -set.xml file:
 
 <pre>
 <sim>
