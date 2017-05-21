@@ -4,18 +4,66 @@ Let's create a simple startup checklist that checks the parking brake is on befo
 
 2. Open your favourite text editor and define an item to represent the parking brake:
 
-    item("Parking Brake") {
-        state("ON");
-    }
+<pre>
+item("Parking Brake") {
+    state("ON");
+}
+</pre>
 
 3. Below the item definition, define a checklist that checks the parking brake is on:
 
-    checklist("Startup") {
-        check("Parking Brake", "ON");
-    }
+<pre>
+checklist("Startup") {
+    check("Parking Brake", "ON");
+}
+</pre>
 
-4. Save your work to a file called hello.clg
+4. Save your work to a file called hello.clg. It should look like this:
+
+<pre>
+item("Parking Brake") {
+    state("ON");
+}
+
+checklist("Startup") {
+    check("Parking Brake", "ON");
+}
+</pre>
 
 5. Run clgen on your source file:
 
     $ clgen hello.clg
+    CLGen 1.1.1
+    HelloCLGen/startup.xml
+    HelloCLGen/checklists.xml
+    HelloCLGen/checklists.dot
+    HelloCLGen/checklists.pdf
+    Generation complete.
+
+CLGen creates four output files: a wrapper XML file (checklists.xml), the checklist XML (startup.xml), a PDF view of the checklists (checklists.pdf) and a Graphviz DOT file (checklists.dot).
+
+The checklist wrapper includes the checklist files:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<PropertyList>
+  <checklist include="startup.xml"/>
+</PropertyList>
+</pre>
+
+The checklist XML file defines your startup checklist:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<PropertyList>
+  <title>Startup</title>
+  <item>
+    <name>Parking Brake</name>
+    <value>ON</value>
+  </item>
+</PropertyList>
+</pre>
+
+We will come back to the PDF and DOT files in another lesson.
+
+You may now be looking at the generated XML files and thinking that using CLGen doesn't buy you much, but read on and see how you can benefit from the checklist item that you have defined.
