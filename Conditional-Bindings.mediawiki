@@ -1,0 +1,71 @@
+Occasionally, checklists might need to use conditional bindings.
+
+Consider the example of a pitot heater checklist item. We might want to have a binding that only switches the pitot heater on if icing is expected (the outside air temperature is below zero):
+
+<pre>
+item("Pitot Heater") {
+    oat = "environment/temperature-degc";
+    pitot = "controls/anti-ice/pitot-heater";
+    state("AS REQUIRED", oat > 0 && !pitot || oat <= 0 && pitot) {
+        if (oat <= 0) pitot = true;
+        if (oat > 0) pitot = false;
+    }
+}
+</pre>
+
+This item will appear green if the outside air temperature is freezing and the pitot heater is on, or if the outside air temperature is above freezing and the pitot heater is not on. The binding is conditional and switches the pitot heater on of off depending on temperature.
+
+This is a slightly contrived example to illustrate what can be done with CLGen's conditions and conditional bindings.
+
+Add the pitot heater check to the approach checklist, generate the checklists and review the new pitot heater item:
+
+<pre>
+  <item>
+    <name>Pitot Heater</name>
+    <value>AS REQUIRED</value>
+    <condition>
+      <or>
+        <and>
+          <greater-than>
+            <property>environment/temperature-degc</property>
+            <value>0</value>
+          </greater-than>
+          <not>
+            <property>controls/anti-ice/pitot-heater</property>
+          </not>
+        </and>
+        <and>
+          <less-than-equals>
+            <property>environment/temperature-degc</property>
+            <value>0</value>
+          </less-than-equals>
+          <property>controls/anti-ice/pitot-heater</property>
+        </and>
+      </or>
+    </condition>
+    <binding>
+      <command>property-assign</command>
+      <property>controls/anti-ice/pitot-heater</property>
+      <value type="bool">true</value>
+      <condition>
+        <less-than-equals>
+          <property>environment/temperature-degc</property>
+          <value>0</value>
+        </less-than-equals>
+      </condition>
+    </binding>
+    <binding>
+      <command>property-assign</command>
+      <property>controls/anti-ice/pitot-heater</property>
+      <value type="bool">false</value>
+      <condition>
+        <greater-than>
+          <property>environment/temperature-degc</property>
+          <value>0</value>
+        </greater-than>
+      </condition>
+    </binding>
+  </item>
+</pre>
+
+Next: ???
