@@ -1,0 +1,15 @@
+Some checklist items need further detail in addition to the label. An example would be checking engine rpm or oil pressure. The Flightgear checklist dialog allows values additional to the main label to be defined and these are displayed as additional label lines on the right side of the dialog.
+
+CLGen supports these additional values but they are slightly restricted compared to the possibilities with XML because of the way CLGen identified item states by name. This is an example of how they might be used using CLGen:
+
+<pre>
+item("Throttle") {
+    rpm = "engines/engine/rpm";
+    throttle = "controls/engines/engine/throttle";
+    state("TICK OVER", rpm > 800 && rpm < 1200) throttle = 0.25;
+}
+
+checklist("Parking") {
+    check("Throttle", "TICK OVER", "(engine ticking over at 800-1200rpm)");
+}
+</pre>
