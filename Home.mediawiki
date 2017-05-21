@@ -1,3 +1,5 @@
+== About CLGen ==
+
 CLGen is a tool and language for generating Flightgear checklists. Input is in the form of a custom language that describes checklist items and lists. This program reads the input file and generates XML files that can be used as checklists in Flightgear aircraft and other models.
 
 Creating checklists with CLGen is easier than editing the XML files by hand, particularly if you want to create checklists that include conditions, bindings and markers. For comprehensive checklists, you can expect to write and maintain about 20-25% of the code that you would write in XML.
