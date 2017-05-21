@@ -4,3 +4,5 @@
 [[Markers]]<br>
 [[More Checklists]]<br>
 [[Using DOT Files]]<br>
+[[Multiple Conditions and Bindings]]<br>
+[[Using fgcommands]]<br>
