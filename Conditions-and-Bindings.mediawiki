@@ -1,0 +1,77 @@
+In the example you created in [[Getting Started]], you created a very simple checklist definition:
+
+<pre>
+item("Parking Brake") {
+    state("ON");
+}
+
+checklist("Startup") {
+    check("Parking Brake", "ON");
+}
+</pre>
+
+This will create a checklist in Flightgear but it will be non-interactive. To create an interactive checklist, you need to add conditions and bindings. The condition causes the checklist item label to be yellow if the check isn't complete, or green if it is complete. A button to the right of the label allow you to run an action, such as flicking a switch, that completes the checklist item.
+
+Let's add a condition and binding to the checklist in hello.clg. The first step it to define the Flightgear property that represents the state of the parking brake:
+
+<pre>
+item("Parking Brake") {
+    <b>b = "controls/gear/brake-parking";</b>
+    state("ON");
+}
+</pre>
+
+With that defined, we can add a condition that will make the checklist label green or yellow in the Flightgear dialog, depending on whether the brake is on or off:
+
+<pre>
+item("Parking Brake") {
+    b = "controls/gear/brake-parking";
+    state("ON", <b>b > 0</b>);
+}
+</pre>
+
+To add the button that sets the parking brake on, we add a binding:
+
+<pre>
+item("Parking Brake") {
+    b = "controls/gear/brake-parking";
+    state("ON", b > 0) <b>b = 1</b>;
+}
+</pre>
+
+Save the file and run clgen again:
+
+<pre>$ clgen hello.clg</pre>
+
+The only output file that will have changed is the startup.xml file:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<PropertyList>
+  <title>Startup</title>
+  <item>
+    <name>Parking Brake</name>
+    <value>ON</value>
+    <condition>
+      <greater-than>
+        <property>controls/gear/brake-parking</property>
+        <value>0</value>
+      </greater-than>
+    </condition>
+    <binding>
+      <command>property-assign</command>
+      <property>controls/gear/brake-parking</property>
+      <value>1</value>
+    </binding>
+  </item>
+</PropertyList>
+</pre>
+
+This is a fully-interactive checklist item for Flightgear. If you want to try it, make a copy of a suitable aircraft (preferably one that lacks checklists), and add the following to the aircraft's -set.xml file:
+
+<pre>
+<sim>
+  <checklists include="Checklists/checklists.xml"/>
+  ...
+</sim>
+</pre>
