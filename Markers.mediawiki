@@ -1,0 +1,51 @@
+The Flightgear checklist dialog can guide the pilot who want to complete a checklist manually using a tutorial marker (a magenta circle) to highlight the control that needs to be interacted with to complete a checklist item. These markers can also allow checklists to be used as tutorials.
+
+For information on finding coordinates for these markers, refer to http://wiki.flightgear.org/Tutorials#Marker
+
+Let's add a tutorial marker to our parking brake item:
+
+<pre>
+item("Parking Brake") {
+    b = "controls/gear/brake-parking";
+    state("ON", b > 0) b = 1;
+    marker(0.0015, 0.6503, 1.7501, 2);
+}
+</pre>
+
+The marker function takes four arguments, the x, y and z coordinates (in metres) and a scale.
+
+Generate the checklists using clgen.
+
+<pre>$ clgen hello.clg</pre>
+
+The marker appears in the startup checklist:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<PropertyList>
+  <title>Startup</title>
+  <item>
+    <name>Parking Brake</name>
+    <value>ON</value>
+    <marker>
+      <x-m>0.0015</x-m>
+      <y-m>0.6503</y-m>
+      <z-m>1.7501</z-m>
+      <scale>2.0</scale>
+    </marker>
+    <condition>
+      <greater-than>
+        <property>controls/gear/brake-parking</property>
+        <value>0</value>
+      </greater-than>
+    </condition>
+    <binding>
+      <command>property-assign</command>
+      <property>controls/gear/brake-parking</property>
+      <value>1</value>
+    </binding>
+  </item>
+</PropertyList>
+</pre>
+
+Next: [[More Checklists]]
