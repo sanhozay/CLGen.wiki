@@ -1,0 +1,2 @@
+Let's create a simple checklist that checks the parking brake is set before attempting to do anything with the aircraft.
+
