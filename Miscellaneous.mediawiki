@@ -1,0 +1,13 @@
+== Comments ==
+
+Comments can be used in CLGen to document parts of the CLGen source. Comments work the same as in Nasal code. They are introduced by the '#' character and are active until the end of line.
+
+<pre>
+# This is a comment
+</pre>
+
+== Copyright Notice ==
+
+If an author definition is provided at the top of the CLGen source file, before the first item definition, CLGen included a GPL2 copyright header in each output file. For example, if the following is added to the top of the source:
+
+<pre>author("John Smith");</pre>
