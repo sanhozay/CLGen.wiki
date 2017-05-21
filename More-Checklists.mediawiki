@@ -56,4 +56,4 @@ wc -l *.xml
 
 So that's over 80 lines of XML generated from less than 20 lines of CLGen source. This ratio is typical of real checklists. You can expect to write about 20-25% of the lines of XML code that you would normally write, with clear benefits in terms of maintainability because item definitions are re-used.
 
-Next:
+Next: [[Using DOT Files]]
