@@ -1,8 +1,8 @@
 Let's create a simple startup checklist that checks the parking brake is on before attempting to do anything with the aircraft.
 
-1. Create a directory called HelloCLGen to contain your project files.
+Create a directory called HelloCLGen to contain your project files.
 
-2. Open your favourite text editor and define an item to represent the parking brake:
+Open your favourite text editor and define an item to represent the parking brake:
 
 <pre>
 item("Parking Brake") {
@@ -10,7 +10,7 @@ item("Parking Brake") {
 }
 </pre>
 
-3. Below the item definition, define a checklist that checks the parking brake is on:
+Below the item definition, define a checklist that checks the parking brake is on:
 
 <pre>
 checklist("Startup") {
@@ -18,7 +18,7 @@ checklist("Startup") {
 }
 </pre>
 
-4. Save your work to a file called hello.clg. It should look like this:
+Save your work to a file called hello.clg. It should look like this:
 
 <pre>
 item("Parking Brake") {
@@ -30,7 +30,7 @@ checklist("Startup") {
 }
 </pre>
 
-5. Run clgen on your source file:
+Run clgen on your source file:
 
     $ clgen hello.clg
     CLGen 1.1.1
