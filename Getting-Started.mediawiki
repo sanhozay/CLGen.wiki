@@ -1,2 +1,21 @@
-Let's create a simple checklist that checks the parking brake is set before attempting to do anything with the aircraft.
+Let's create a simple startup checklist that checks the parking brake is on before attempting to do anything with the aircraft.
 
+1. Create a directory called HelloCLGen to contain your project files.
+
+2. Open your favourite text editor and define an item to represent the parking brake:
+
+    item("Parking Brake") {
+        state("ON");
+    }
+
+3. Below the item definition, define a checklist that checks the parking brake is on:
+
+    checklist("Startup") {
+        check("Parking Brake", "ON");
+    }
+
+4. Save your work to a file called hello.clg
+
+5. Run clgen on your source file:
+
+    $ clgen hello.clg
