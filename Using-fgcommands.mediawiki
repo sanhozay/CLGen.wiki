@@ -1,0 +1,31 @@
+In the previous lesson, we saw how to create a binding with multiple items. For something like the mixture control though, simply assigning a value create a poor cockpit animation. The mixture levers will jump to their assigned value rather than moving smoothly.
+
+To interpolate the mixture levers, we can make use of the "property-interpolate" fgcommand:
+
+<pre>
+item("Mixture") {
+    m1 = "controls/engines/engine[0]/mixture";
+    m2 = "controls/engines/engine[1]/mixture";
+    m3 = "controls/engines/engine[2]/mixture";
+    m4 = "controls/engines/engine[3]/mixture";
+    state("FULL RICH", m1 > 0.95 && m2 > 0.95 && m3 > 0.95 && m4 > 0.95) {
+        fgcommand("property-interpolate", property=m1, value=1.0, rate=0.5);
+        fgcommand("property-interpolate", property=m2, value=1.0, rate=0.5);
+        fgcommand("property-interpolate", property=m3, value=1.0, rate=0.5);
+        fgcommand("property-interpolate", property=m4, value=1.0, rate=0.5);
+    }
+}
+</pre>
+
+CLGen supports arbitrary fgcommands with the arguments producing the corresponding tags in the XML.
+
+Build the example checklists with the mixture definition above and note that the "property-assign" commands in the XML have become "property-interpolate". You can use fgcommand to create "property-assign" commands, but CLGen provides the shortcut of simple assignment that we have used previously:
+
+<pre>m1 = 1.0;</pre>
+
+The fgcommand function can be used for any command (apart from Nasal scripts):
+
+<pre>fgcommand("dialog-show", dialog-name="fuel-and-payload-dialog");</pre>
+<pre>fgcommand("start-engines");</pre>
+
+Next: [[Conditional Bindings]]
