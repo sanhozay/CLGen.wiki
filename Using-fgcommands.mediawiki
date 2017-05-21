@@ -1,4 +1,4 @@
-In the previous lesson, we saw how to create a binding with multiple items. For something like the mixture control though, simply assigning a value create a poor cockpit animation. The mixture levers will jump to their assigned value rather than moving smoothly.
+In the previous lesson, we saw how to create a binding with multiple items. For something like the mixture control though, simply assigning a value creates a poor cockpit animation. The mixture levers will jump to their assigned value rather than moving smoothly.
 
 To interpolate the mixture levers, we can make use of the "property-interpolate" fgcommand:
 
