@@ -7,4 +7,4 @@
 [[Multiple Conditions and Bindings]]<br>
 [[Using fgcommands]]<br>
 [[Conditional Bindings]]<br>
-[[Additiona Values]]<br>
+[[Additional Values]]<br>
