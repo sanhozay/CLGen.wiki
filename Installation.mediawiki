@@ -1,0 +1,9 @@
+== Release distribution ==
+
+# Download the latest release distribution and unzip
+# Add the distribution directory to your path
+# Check that CLGen is working by running it with no arguments
+
+    $ clgen
+    CLGen x.x.x
+    Usage: clgen INPUT_FILE
