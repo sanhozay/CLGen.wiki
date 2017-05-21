@@ -67,3 +67,5 @@ The checklist XML file defines your startup checklist:
 You can view the generated PDF file using your PDF viewer. We'll come back to the DOT file in a later lesson.
 
 You may now be looking at the generated XML files and thinking that using CLGen doesn't buy you much, but read on and see how you can benefit from the checklist item that you have defined.
+
+Next: [[Conditions and Bindings]]
