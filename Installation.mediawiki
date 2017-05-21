@@ -7,3 +7,5 @@
     $ clgen
     CLGen x.x.x
     Usage: clgen INPUT_FILE
+
+Next: [[Getting Started]]
