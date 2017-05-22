@@ -8,7 +8,7 @@ checklist("Startup") {
 
 This creates a Flightgear checklist but it is non-interactive. To create an interactive checklist, you need to add a checklist item definition with conditions and bindings. This item definition can be used multiple times in your checklists.
 
-Add a item to hello.clg, before your checklist definition. 
+Add an item to hello.clg, before your checklist definition. 
 
 <pre>
 item("Parking Brake") {
