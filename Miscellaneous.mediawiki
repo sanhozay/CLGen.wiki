@@ -8,6 +8,8 @@ Comments can be used in CLGen to document parts of the CLGen source. Comments wo
 
 == Copyright Notice ==
 
+'''The author element is changing in the next release (planned 1.2.0).'''
+
 If an author definition is provided at the top of the CLGen source file, before the first item definition, CLGen included a GPL2 copyright header in each output file. For example, if the following is added to the top of the source:
 
 <pre>author("John Smith");</pre>
