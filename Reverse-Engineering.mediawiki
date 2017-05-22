@@ -47,7 +47,7 @@ Generate this with CLGen and note the content of checklists.xml and startup.xml:
 </PropertyList>
 </pre>
 
-If you wanted to add items to these checklists, so that you can add conditions and bindings, as soon as you add the first item, CLGen will expect you to add them add. Reverse engineering allows you to do that with one command:
+If you want to add items to these checklists (so that you can add conditions and bindings), you'll find that as soon as you add the first item, CLGen will expect you to add items for everything. Reverse engineering allows you to do that with one command:
 
 <pre>$ clgen checklists.xml</pre>
 
