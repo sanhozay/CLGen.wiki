@@ -18,6 +18,6 @@ checklist("Start Engines") {
 }
 </pre>
 
-Note that when any element of a checklist is included in a page element, all elements must be included in a page element.
+Note that when any element of a checklist is included in a page element, all elements must be included in a page element. You can only take the shortcut of leaving out page elements when a checklist only has one page.
 
 Next: [[Miscellaneous]]
