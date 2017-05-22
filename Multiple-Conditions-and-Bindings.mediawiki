@@ -25,6 +25,7 @@ Add that to the startup checklist:
 checklist("Startup") {
     check("Parking Brake", "ON");
     check("Mixture", "FULL RICH");
+}
 </pre>
 
 Generate the XML and review the new mixture item in the startup checklist:
