@@ -22,6 +22,8 @@ checklist("Startup") {
 
 If you re-run clgen on this file, you will get exactly the same result as without it. The point of the item is that it provides a place to define conditions and bindings, which are what make a checklist interactive.
 
+Note that you can only create checklists and checks without items before you define your first item. You can create prototype checklists very quickly without using items but once you start working with items, CLGen expects you to define an item for every check. (Refer to the [[Reverse Engineering]] page for a useful trick if you need to create items for all of your checks with one command).
+
 Define the Flightgear property that represents the state of the parking brake:
 
 <pre>
