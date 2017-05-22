@@ -2,8 +2,74 @@
 
 Instead of taking a CLG file as input and generating XML, CLGen can also take an XML file as input and reverse engineer it into a CLG file. This is useful when:
 
-# You have checklists written in XML but you want to maintain them using CLGen
-# You have non-interactive checklists generated using CLGen but you want to add items to your source file
-# You have fully interactive checklists but you would like PDF and DOT versions
+1. You have checklists written in XML but you want to maintain them using CLGen<br/>
+2. You have prototyped non-interactive checklists with CLGen but you want to add items to your source file<br/>
+3. You have fully interactive checklists but you would like PDF and DOT versions<br/>
 
-At the time of writing, CLGen does not extract conditions and bindings from XML files so it is not a complete solution if you have a full set of interactive checklists that you want to maintain with CLGen.
+At the time of writing, CLGen does not extract conditions and bindings from XML files so it is not a complete solution if you have a full set of interactive checklists that you want to maintain with CLGen. To reverse-engineer XML checklists, simply pass the name of your checklists XML file as an argument:
+
+<pre>$ clgen checklists.xml</pre>
+
+This checklists XML file should contain &lt;checklist&gt; elements. These may include other checklist files using include attributes, for example the files as created by CLGen itself.
+
+The output file is always called checklists.xml.
+
+Let's look at an example. Suppose you have some checklists prototyped in CLGen source (you'd probably have a more complete set of checklists):
+
+<pre>
+checklist("Startup") {
+    check("Parking Brake", "ON");
+    check("Navigation Lights", "ON");
+}
+</pre>
+
+Generate this with CLGen and note the content of checklists.xml and startup.xml:
+
+<pre>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<PropertyList>
+  <checklist include="startup.xml"/>
+</PropertyList>
+</pre>
+
+<pre>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<PropertyList>
+  <title>Startup</title>
+  <item>
+    <name>Parking Brake</name>
+    <value>ON</value>
+  </item>
+  <item>
+    <name>Navigation Lights</name>
+    <value>ON</value>
+  </item>
+</PropertyList>
+</pre>
+
+If you wanted to add items to these checklists, so that you can add conditions and bindings, as soon as you add the first item, CLGen will expect you to add them add. Reverse engineering allows you to do that with one command:
+
+<pre>$ clgen checklists.xml</pre>
+
+The checklists.clg file create contains template items for you to populate:
+
+<pre>
+item("Navigation Lights") {
+    state("ON");
+}
+
+item("Parking Brake") {
+    state("ON");
+}
+
+checklist("Startup") {
+    check("Parking Brake", "ON");
+    check("Navigation Lights", "ON");
+}
+</pre>
+
+Obviously with two items, there's not much gain, but if you have a full set of checklists, this can cave a lot of typing.
+
+The same process applies if you have a set of hand-written XML checklists without conditions and bindings.
+
+Note also that the reverse-engineering process creates PDF and DOT files, so you can ignore the generated CLG file if you wish and just use CLGen to create PDF and DOT files from your existing checklists.
