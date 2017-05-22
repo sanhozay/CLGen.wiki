@@ -1,1 +1,9 @@
 '''Reverse engineering of XML files requires CLGen 1.2.0 or later.'''
+
+Instead of taking a CLG file as input and generating XML, CLGen can also take an XML file as input and reverse engineer it into a CLG file. This is useful when:
+
+# You have checklists written in XML but you want to maintain them using CLGen
+# You have non-interactive checklists generated using CLGen but you want to add items to your source file
+# You have fully interactive checklists but you would like PDF and DOT versions
+
+At the time of writing, CLGen does not extract conditions and bindings from XML files so it is not a complete solution if you have a full set of interactive checklists that you want to maintain with CLGen.
