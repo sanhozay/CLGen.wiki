@@ -72,4 +72,4 @@ Obviously with two items, there's not much gain, but if you have a full set of c
 
 The same process applies if you have a set of hand-written XML checklists without conditions and bindings.
 
-Note also that the reverse-engineering process creates PDF and DOT files, so you can ignore the generated CLG file if you wish and just use CLGen to create PDF and DOT files from your existing checklists.
+Note also that the reverse-engineering process creates PDF and DOT files, so you can use CLGen to create PDF and DOT files from your existing checklists, even if you don't plan on working with the CLG file it creates.
