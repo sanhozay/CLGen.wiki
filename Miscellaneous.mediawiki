@@ -6,10 +6,18 @@ Comments can be used in CLGen to document parts of the CLGen source. Comments wo
 # This is a comment
 </pre>
 
-== Copyright Notice ==
+== Project Title and Copyright ==
 
-'''The author element is changing in the next release (planned 1.2.0).'''
+So far you have created XML, PDF and DOT files from your CLGen source. At the moment these have generic titles like "Checklists". To name your project and identify the aircraft or other model that your checklists apply to, you can add a project element.
 
-If an author definition is provided at the top of the CLGen source file, before the first item definition, CLGen included a GPL2 copyright header in each output file. For example, if the following is added to the top of the source:
+If you define an author element inside the project element, CLGen will add a comment at the top of your XML files with a GPL2 copyright notice.
 
-<pre>author("John Smith");</pre>
+<pre>
+project("My Checklists") {
+    author("John Smith");
+}
+</pre>
+
+Add the project element to your CLGen source file and regenerate your checklists. Review the XML, PDF and DOT files (processed with Graphviz or similar) to see the effect.
+
+Next: [[Reverse Engineering]]
