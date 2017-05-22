@@ -10,15 +10,7 @@ checklist("Startup") {
 }
 </pre>
 
-Save your work to a file called hello.clg. It should look like this:
-
-<pre>
-checklist("Startup") {
-    check("Parking Brake", "ON");
-}
-</pre>
-
-Run clgen on your source file:
+Save your work to a file called hello.clg and run clgen, passing the name of your file as the argument:
 
     $ clgen hello.clg
     CLGen 1.2.0
