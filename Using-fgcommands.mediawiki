@@ -1,6 +1,6 @@
-In the previous lesson, we saw how to create a binding with multiple items. For something like the mixture control though, simply assigning a value creates a poor cockpit animation. The mixture levers will jump to their assigned value rather than moving smoothly.
+In the previous lesson, you saw how to create a binding with multiple items. For something like the mixture control though, simply assigning a value creates a poor cockpit animation. The mixture levers will jump to their assigned value rather than moving smoothly.
 
-To interpolate the mixture levers, we can make use of the "property-interpolate" fgcommand:
+To interpolate the mixture levers, you can make use of the "property-interpolate" fgcommand:
 
 <pre>
 item("Mixture") {
@@ -19,7 +19,7 @@ item("Mixture") {
 
 CLGen supports arbitrary fgcommands with the arguments producing the corresponding tags in the XML.
 
-Build the example checklists with the mixture definition above and note that the "property-assign" commands in the XML have become "property-interpolate". You can use fgcommand to create "property-assign" commands, but CLGen provides the shortcut of simple assignment that we have used previously:
+Build the example checklists with the mixture definition above and note that the "property-assign" commands in the XML have become "property-interpolate". You could use fgcommand to create "property-assign" commands, but CLGen provides the shortcut of simple assignment that we have used previously:
 
 <pre>m1 = 1.0;</pre>
 
