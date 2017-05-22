@@ -1,18 +1,24 @@
 In the example you created in [[Getting Started]], you created a very simple checklist definition:
 
 <pre>
-item("Parking Brake") {
-    state("ON");
-}
-
 checklist("Startup") {
     check("Parking Brake", "ON");
 }
 </pre>
 
-This will create a checklist in Flightgear but it will be non-interactive. To create an interactive checklist, you need to add conditions and bindings. The condition causes the checklist item label to be yellow if the check isn't complete, or green if it is complete. A button to the right of the label allow you to run an action, such as flicking a switch, that completes the checklist item.
+This creates a Flightgear checklist but it is non-interactive. To create an interactive checklist, you need to add a checklist item definition with conditions and bindings. This item definition can be used multiple times in your checklists.
 
-Let's add a condition and binding to the checklist in hello.clg. The first step it to define the Flightgear property that represents the state of the parking brake:
+Add a item to hello.clg, before your checklist definition. 
+
+<pre>
+item("Parking Brake") {
+    state("ON");
+}
+</pre>
+
+If you re-run clgen on this file, you will get exactly the same result as without it but the item provides a place to define conditions and bindings, which are what make a checklist interactive.
+
+Define the Flightgear property that represents the state of the parking brake:
 
 <pre>
 item("Parking Brake") {
@@ -30,7 +36,7 @@ item("Parking Brake") {
 }
 </pre>
 
-To add the button that sets the parking brake on, we add a binding:
+To add the button that sets the parking brake on, add a binding:
 
 <pre>
 item("Parking Brake") {
@@ -38,6 +44,8 @@ item("Parking Brake") {
     state("ON", b > 0) b = 1;
 }
 </pre>
+
+The condition causes the checklist item label to be yellow if the check isn't complete, or green if it is complete. A button to the right of the label allow you to run an action, such as flicking a switch, that completes the checklist item.
 
 Save the file and run clgen again:
 
@@ -75,5 +83,7 @@ This is a fully-interactive checklist item for Flightgear. If you want to try it
   ...
 </sim>
 </pre>
+
+Even with one item and one check in one checklist, it is easier to work with the CLGen source than writing XML by hand. When you start re-using that item across multiple checklists, you'll find that checklists take shape very quickly.
 
 Next: [[Markers]]
