@@ -14,6 +14,10 @@ Add a item to hello.clg, before your checklist definition.
 item("Parking Brake") {
     state("ON");
 }
+
+checklist("Startup") {
+    check("Parking Brake", "ON");
+}
 </pre>
 
 If you re-run clgen on this file, you will get exactly the same result as without it but the item provides a place to define conditions and bindings, which are what make a checklist interactive.
