@@ -2,15 +2,7 @@ Let's create a simple startup checklist that checks the parking brake is on befo
 
 Create a directory called HelloCLGen to contain your project files.
 
-Open your favourite text editor and define an item to represent the parking brake:
-
-<pre>
-item("Parking Brake") {
-    state("ON");
-}
-</pre>
-
-Below the item definition, define a checklist that checks the parking brake is on:
+Open your favourite text editor and define a checklist with a check that the parking brake is on:
 
 <pre>
 checklist("Startup") {
@@ -21,10 +13,6 @@ checklist("Startup") {
 Save your work to a file called hello.clg. It should look like this:
 
 <pre>
-item("Parking Brake") {
-    state("ON");
-}
-
 checklist("Startup") {
     check("Parking Brake", "ON");
 }
