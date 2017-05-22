@@ -20,7 +20,7 @@ checklist("Startup") {
 }
 </pre>
 
-If you re-run clgen on this file, you will get exactly the same result as without it but the item provides a place to define conditions and bindings, which are what make a checklist interactive.
+If you re-run clgen on this file, you will get exactly the same result as without it. The point of the item is that it provides a place to define conditions and bindings, which are what make a checklist interactive.
 
 Define the Flightgear property that represents the state of the parking brake:
 
