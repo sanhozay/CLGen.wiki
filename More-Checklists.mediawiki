@@ -27,7 +27,7 @@ checklist("Parking") {
 }
 </pre>
 
-When you generate the checklists, you'll see that more files are created:
+When you generate the checklists, you'll see that two files are created, corresponding to the approach and parking checklists:
 
 <pre>
 clgen wiki.clg
@@ -43,7 +43,7 @@ Generation complete.
 
 Review the files and you'll see the parking brake definition is re-used for the on and off states, including the marker.
 
-Looking at the number of lines of XML generated, we start to see the benefit of CLGen:
+Looking at the number of lines of XML generated, you can start to see the benefit of CLGen (wc -l is a Unix shell command to count the number of lines in files).
 
 <pre>
 wc -l *.xml
