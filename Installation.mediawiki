@@ -5,7 +5,7 @@
 # Check that CLGen is working by running it with no arguments
 
     $ clgen
-    CLGen x.x.x
+    CLGen 1.2.0
     Usage: clgen INPUT_FILE
 
 Next: [[Getting Started]]
