@@ -20,4 +20,20 @@ project("My Checklists") {
 
 Add the project element to your CLGen source file and regenerate your checklists. Review the XML, PDF and DOT files (processed with Graphviz or similar) to see the effect.
 
+== Blank Lines and Subtitles ==
+
+Flightgear aircraft checklists often use dummy checklist items to provide spacer lines or subtitles in the checklist dialog. CLGen provides a text element to create dummy checklist elements. There is no need to create item definitions for text elements.
+
+<pre>
+checklist("Start Engines") {
+    check("Main Battery", "ON");
+    check("Magnetos", "BOTH");
+    text();
+    text("Ready to start engines");
+    check("Engines", "START");
+}
+</pre>
+
+An empty text element creates a blank line in the checklist dialog. A text element containing some text creates a subtitle. Blank lines appear in the PDF output. Subtitles are highlighted in both the PDF and DOT outputs.
+
 Next: [[Reverse Engineering]]
