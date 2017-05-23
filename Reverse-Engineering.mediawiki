@@ -68,7 +68,7 @@ checklist("Startup") {
 }
 </pre>
 
-Obviously with two items, there's not much gain, but if you have a full set of checklists, this can cave a lot of typing.
+Obviously with two items, there's not much gain, but if you have a full set of checklists, this can save a lot of typing.
 
 The same process applies if you have a set of hand-written XML checklists without conditions and bindings.
 
