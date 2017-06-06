@@ -10,42 +10,36 @@ checklist("Startup") {
 }
 </pre>
 
-Save your work to a file called hello.clg and run clgen, passing the name of your file as the argument:
-
-    $ clgen hello.clg
-    CLGen 1.2.0
-    HelloCLGen/startup.xml
-    HelloCLGen/checklists.xml
-    HelloCLGen/checklists.dot
-    HelloCLGen/checklists.pdf
-    Generation complete.
-
-CLGen creates four output files: a wrapper XML file (checklists.xml), the checklist XML (startup.xml), a PDF view of the checklists (checklists.pdf) and a Graphviz DOT file (checklists.dot).
-
-The checklist wrapper includes the checklist files:
+Save your work to a file called hello.clg in your project directory and run clgen, passing the name of your file as the argument:
 
 <pre>
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<PropertyList>
-  <checklist include="startup.xml"/>
-</PropertyList>
+$ clgen hello.clg
+CLGen 1.2.1
+HelloCLGen/checklists.xml
+HelloCLGen/checklists.dot
+HelloCLGen/checklists.pdf
+Generation complete.
 </pre>
 
-The checklist XML file defines your startup checklist:
+CLGen creates three output files: the checklist XML (checklists.xml), a PDF view of the checklists (checklists.pdf) and a Graphviz DOT file (checklists.dot).
+
+The checklist XML file contains your checklists:
 
 <pre>
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <PropertyList>
-  <title>Startup</title>
-  <item>
-    <name>Parking Brake</name>
-    <value>ON</value>
-  </item>
+  <checklist>
+    <title>Startup</title>
+    <item>
+      <name>Parking Brake</name>
+      <value>ON</value>
+    </item>
+  </checklist>
 </PropertyList>
 </pre>
 
 You can view the generated PDF file using your PDF viewer. We'll come back to the DOT file in a later lesson.
 
-Looking at the generated XML files compared to the CLGen source, you might be thinking that using CLGen doesn't buy you much, but read on and see how you can benefit from adding checklist items to your project.
+Looking at the generated XML file compared to the CLGen source, you might be thinking that using CLGen doesn't buy you much, but read on and see how you can benefit from adding checklist items to your project.
 
 Next: [[Conditions and Bindings]]
