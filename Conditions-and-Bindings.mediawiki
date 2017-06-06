@@ -31,7 +31,7 @@ item("Parking Brake") {
 }
 </pre>
 
-With that defined, we can add a condition that will make the checklist label green or yellow in the Flightgear dialog, depending on whether the brake is on or off:
+With that defined, you can now add a condition that will make the checklist label green or yellow in the Flightgear dialog, depending on whether the brake is on or off:
 
 <pre>
 item("Parking Brake") {
