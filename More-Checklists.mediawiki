@@ -27,33 +27,86 @@ checklist("Parking") {
 }
 </pre>
 
-When you generate the checklists, you'll see that two files are created, corresponding to the approach and parking checklists:
+Run clgen and review the XML file that was generated. You'll see the parking brake definition is re-used for the on and off states, including the marker:
 
 <pre>
-clgen wiki.clg
-CLGen 1.1.1
-/Users/richard/Desktop/Demo/startup.xml
-/Users/richard/Desktop/Demo/approach.xml
-/Users/richard/Desktop/Demo/parking.xml
-/Users/richard/Desktop/Demo/checklists.xml
-/Users/richard/Desktop/Demo/checklists.dot
-/Users/richard/Desktop/Demo/checklists.pdf
-Generation complete.
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<PropertyList>
+  <checklist>
+    <title>Startup</title>
+    <item>
+      <name>Parking Brake</name>
+      <value>ON</value>
+      <marker>
+        <x-m>0.0015</x-m>
+        <y-m>0.6503</y-m>
+        <z-m>1.7501</z-m>
+        <scale>2.0</scale>
+      </marker>
+      <condition>
+        <greater-than>
+          <property>controls/gear/brake-parking</property>
+          <value>0</value>
+        </greater-than>
+      </condition>
+      <binding>
+        <command>property-assign</command>
+        <property>controls/gear/brake-parking</property>
+        <value>1</value>
+      </binding>
+    </item>
+  </checklist>
+  <checklist>
+    <title>Approach</title>
+    <item>
+      <name>Parking Brake</name>
+      <value>OFF</value>
+      <marker>
+        <x-m>0.0015</x-m>
+        <y-m>0.6503</y-m>
+        <z-m>1.7501</z-m>
+        <scale>2.0</scale>
+      </marker>
+      <condition>
+        <equals>
+          <property>controls/gear/brake-parking</property>
+          <value>0</value>
+        </equals>
+      </condition>
+      <binding>
+        <command>property-assign</command>
+        <property>controls/gear/brake-parking</property>
+        <value>0</value>
+      </binding>
+    </item>
+  </checklist>
+  <checklist>
+    <title>Parking</title>
+    <item>
+      <name>Parking Brake</name>
+      <value>ON</value>
+      <marker>
+        <x-m>0.0015</x-m>
+        <y-m>0.6503</y-m>
+        <z-m>1.7501</z-m>
+        <scale>2.0</scale>
+      </marker>
+      <condition>
+        <greater-than>
+          <property>controls/gear/brake-parking</property>
+          <value>0</value>
+        </greater-than>
+      </condition>
+      <binding>
+        <command>property-assign</command>
+        <property>controls/gear/brake-parking</property>
+        <value>1</value>
+      </binding>
+    </item>
+  </checklist>
+</PropertyList>
 </pre>
 
-Review the files and you'll see the parking brake definition is re-used for the on and off states, including the marker.
-
-Looking at the number of lines of XML generated, you can start to see the benefit of CLGen (wc -l is a Unix shell command to count the number of lines in files).
-
-<pre>
-wc -l *.xml
-  25 approach.xml
-   6 checklists.xml
-  25 parking.xml
-  25 startup.xml
-  81 total
-</pre>
-
-So that's over 80 lines of XML generated from less than 20 lines of CLGen source. This ratio is typical of real checklists. You can expect to write about 20-25% of the lines of XML code that you would normally write, with clear benefits in terms of maintainability because item definitions are re-used.
+Note that CLGen creates 75 lines of XML generated from less than 20 lines of CLGen source. This ratio is typical of real checklists. You can expect to write about 20-25% of the lines of XML code that you would normally write, with clear benefits in terms of maintainability because item definitions are re-used.
 
 Next: [[Using DOT Files]]
