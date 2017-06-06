@@ -49,8 +49,6 @@ item("Parking Brake") {
 }
 </pre>
 
-The condition causes the checklist item label to be yellow if the check isn't complete, or green if it is complete. A button to the right of the label allow you to run an action, such as flicking a switch, that completes the checklist item.
-
 Save the file and run clgen again:
 
 <pre>$ clgen hello.clg</pre>
