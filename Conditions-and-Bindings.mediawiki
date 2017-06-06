@@ -57,31 +57,33 @@ Save the file and run clgen again:
 
 <pre>$ clgen hello.clg</pre>
 
-The only output file that will have changed is the startup.xml file:
+Your checklists.xml file should now contain a neatly-formatted, fully-interactive checklist:
 
 <pre>
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <PropertyList>
-  <title>Startup</title>
-  <item>
-    <name>Parking Brake</name>
-    <value>ON</value>
-    <condition>
-      <greater-than>
+  <checklist>
+    <title>Startup</title>
+    <item>
+      <name>Parking Brake</name>
+      <value>ON</value>
+      <condition>
+        <greater-than>
+          <property>controls/gear/brake-parking</property>
+          <value>0</value>
+        </greater-than>
+      </condition>
+      <binding>
+        <command>property-assign</command>
         <property>controls/gear/brake-parking</property>
-        <value>0</value>
-      </greater-than>
-    </condition>
-    <binding>
-      <command>property-assign</command>
-      <property>controls/gear/brake-parking</property>
-      <value>1</value>
-    </binding>
-  </item>
+        <value>1</value>
+      </binding>
+    </item>
+  </checklist>
 </PropertyList>
 </pre>
 
-This is a fully-interactive checklist item for Flightgear. If you want to try it, make a copy of a suitable aircraft (preferably one that lacks checklists), make a Checklist directory, put your XML files into it and add the following to the aircraft's -set.xml file:
+If you want to try it, make a copy of a suitable aircraft (preferably one that lacks checklists), make a Checklist directory, put your XML files into it and add the following to the aircraft's -set.xml file:
 
 <pre>
 <sim>
