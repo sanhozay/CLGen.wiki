@@ -1,4 +1,4 @@
-The Flightgear checklist dialog can guide the pilot who want to complete a checklist manually using a tutorial marker (a magenta circle) to highlight the control that needs to be interacted with to complete a checklist item. These markers can also allow checklists to be used as tutorials.
+The Flightgear checklist dialog can guide the pilot who wants to complete a checklist manually using a tutorial marker (a magenta circle) to highlight the control that needs to be interacted with to complete a checklist item. These markers can also allow checklists to be used as tutorials.
 
 For information on finding coordinates for these markers, refer to http://wiki.flightgear.org/Tutorials#Marker
 
