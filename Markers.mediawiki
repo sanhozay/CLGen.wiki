@@ -2,7 +2,7 @@ The Flightgear checklist dialog can guide the pilot who want to complete a check
 
 For information on finding coordinates for these markers, refer to http://wiki.flightgear.org/Tutorials#Marker
 
-Let's add a tutorial marker to our parking brake item:
+Add a tutorial marker to your parking brake item:
 
 <pre>
 item("Parking Brake") {
