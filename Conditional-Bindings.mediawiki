@@ -13,7 +13,7 @@ item("Pitot Heater") {
 }
 </pre>
 
-This item will appear green if the outside air temperature is freezing and the pitot heater is on, or if the outside air temperature is above freezing and the pitot heater is not on. The binding is conditional and switches the pitot heater on of off depending on temperature.
+This item will appear green if the outside air temperature is freezing and the pitot heater is on, or if the outside air temperature is above freezing and the pitot heater is off. The binding is conditional and switches the pitot heater or of off depending on temperature.
 
 This is a slightly contrived example to illustrate what can be done with CLGen's conditions and conditional bindings.
 
