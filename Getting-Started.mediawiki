@@ -1,6 +1,6 @@
 Let's create a simple startup checklist that checks the parking brake is on before attempting to do anything with the aircraft.
 
-Create a directory to contain your project files. CLGen always generates its output to the same directory as the source file, so this is good practice for your checklist projects. Once you are comfortable with CLGen, you can create a CLGen source file in your aircraft's checklists directory and generate the XML files in-place if you wish.
+Create a directory to contain your project files. CLGen always generates its output to the same directory as the source file, so creating a dedicated directory is good practice for your checklist projects. Once you are comfortable with CLGen, you can create a CLGen source file in your aircraft's checklists directory and generate the XML files in-place if you wish.
 
 Open your favourite text editor and define a checklist with a check that the parking brake is on:
 
